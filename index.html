@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Denis Barbearia: estilo masculino, cuidados com barba e cabelo desde 2011. Confira serviços e combos em São Luís - MA.">
+  <title>Denis Barbearia | Estilo e confiança</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111111;
+      --surface: #1c1c1e;
+      --surface-light: #28282b;
+      --text: #f7f5f1;
+      --muted: #b1afb0;
+      --line: rgba(255,255,255,.12);
+      --red: #e72c3b;
+      --red-dark: #bd1f2d;
+      --green: #31c475;
+      --font-body: 'DM Sans', sans-serif;
+      --font-display: 'Oswald', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #ff5965; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; border-radius: 5px; background: var(--green); color: #062414; font: 800 .9rem var(--font-body); transition: transform .2s ease, filter .2s ease; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button svg { width: 19px; height: 19px; }
+    .site-header { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; border-bottom: 1px solid rgba(255,255,255,.13); }
+    .header-inner { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.1rem var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+    .brand-mark { display: grid; width: 39px; height: 39px; place-items: center; border: 2px solid var(--red); color: var(--text); font: 700 1.15rem var(--font-display); transform: skew(-5deg); }
+    .brand small { display: block; margin-top: 1px; color: #ff5965; font: 600 .58rem var(--font-body); letter-spacing: .22em; }
+    .header-cta { min-height: 41px; padding-inline: 13px; font-size: .8rem; }
+    .hero { position: relative; display: flex; min-height: 630px; align-items: center; overflow: hidden; padding: 115px 0 70px; background: linear-gradient(90deg, rgba(10,10,11,.96), rgba(10,10,11,.77) 60%, rgba(10,10,11,.45)), linear-gradient(0deg, var(--bg), transparent 25%), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1900&q=85') center 43%/cover; }
+    .hero::after { position: absolute; inset: 0; content: ''; pointer-events: none; background: radial-gradient(ellipse at 76% 42%, transparent, rgba(0,0,0,.38) 75%); }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero h1 { margin: 18px 0 15px; font: 700 clamp(3rem, 10vw, 6rem)/.98 var(--font-display); letter-spacing: -.025em; text-transform: uppercase; }
+    .hero h1 em { color: var(--red); font-style: normal; }
+    .hero-copy { max-width: 510px; margin: 0; color: #d0cdca; font-size: 1rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 27px; }
+    .text-link { font-size: .9rem; font-weight: 700; }
+    .text-link span { color: #ff5965; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 28px; color: #d0cdca; font-size: .86rem; }
+    .stars { color: #ff5965; letter-spacing: .12em; }
+    .hero-note strong { color: var(--text); }
+    section { scroll-margin-top: 24px; }
+    .section { padding: 76px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 28px; }
+    .section-heading h2 { margin: 12px 0 9px; font: 600 clamp(2rem, 6vw, 3.2rem)/1.08 var(--font-display); letter-spacing: -.015em; text-transform: uppercase; }
+    .section-heading p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .services { background: #171719; }
+    .combo-section { background: var(--bg); }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .service-card { display: flex; min-height: 205px; flex-direction: column; padding: 19px; border: 1px solid var(--line); border-radius: 7px; background: linear-gradient(145deg, var(--surface-light), var(--surface)); transition: border-color .2s ease, transform .2s ease; }
+    .service-card:hover { transform: translateY(-3px); border-color: rgba(231,44,59,.75); }
+    .service-card h3 { margin: 0 0 7px; font: 600 1.25rem var(--font-display); text-transform: uppercase; }
+    .service-card p { flex: 1; margin: 0 0 17px; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+    .service-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .price { color: #fff; font: 700 1.25rem var(--font-display); white-space: nowrap; }
+    .small-button { min-height: 37px; padding: 0 12px; border-radius: 4px; font-size: .76rem; }
+    .why-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .why-item { padding: 17px 0 0; border-top: 2px solid var(--red); }
+    .why-number { color: #ff5965; font: 600 .78rem var(--font-display); letter-spacing: .1em; }
+    .why-item h3 { margin: 10px 0 6px; font: 600 1.25rem var(--font-display); text-transform: uppercase; }
+    .why-item p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+    .rating-section { background: #171719; }
+    .rating-panel { display: flex; flex-direction: column; gap: 15px; padding: 25px; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 6px; background: var(--surface); }
+    .rating-score { font: 700 2.7rem/1 var(--font-display); }
+    .rating-copy { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .rating-panel .button { align-self: flex-start; }
+    .visit { padding: 64px 0; }
+    .visit-panel { display: grid; grid-template-columns: 1fr; gap: 25px; padding: clamp(22px, 5vw, 42px); border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(135deg, #242426, #171719); }
+    .visit-panel h2 { margin: 12px 0; font: 600 clamp(1.8rem, 5vw, 2.7rem)/1.1 var(--font-display); text-transform: uppercase; }
+    .visit-panel p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .visit-details { display: grid; gap: 17px; }
+    .detail { display: flex; align-items: flex-start; gap: 12px; color: #ff5965; }
+    .detail svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 2px; }
+    .detail div { color: var(--text); font-size: .9rem; line-height: 1.6; }
+    .detail strong { display: block; margin-bottom: 3px; }
+    .detail span { color: var(--muted); }
+    .map-link, .social-link { color: #ff5965 !important; font-weight: 700; }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-inner p { margin: 0; }
+    .whatsapp-float { position: fixed; z-index: 5; right: 17px; bottom: 17px; display: grid; width: 56px; height: 56px; place-items: center; border: 2px solid rgba(255,255,255,.8); border-radius: 50%; background: var(--green); color: #062414; box-shadow: 0 8px 28px rgba(0,0,0,.5); transition: transform .2s ease; }
+    .whatsapp-float:hover { transform: scale(1.07); }
+    .whatsapp-float svg { width: 27px; height: 27px; }
+    @media (min-width: 560px) {
+      .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+      .service-card { padding: 20px; }
+      .rating-panel { flex-direction: row; align-items: center; justify-content: space-between; }
+      .rating-panel .button { align-self: center; }
+      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    @media (min-width: 800px) {
+      .container { width: min(1120px, calc(100% - 48px)); }
+      .hero { min-height: 700px; }
+      .section { padding: 90px 0; }
+      .why-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+      .visit-panel { grid-template-columns: 1.1fr 1fr; gap: 35px; align-items: center; }
+    }
+    @media (max-width: 380px) {
+      .header-inner { min-height: 68px; }
+      .brand { gap: 7px; font-size: .95rem; }
+      .header-cta { min-height: 38px; padding-inline: 9px; font-size: .73rem; }
+      .hero { min-height: 610px; }
+      .service-card { padding: 15px; }
+      .service-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Denis Barbearia, início">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Denis <small>Barbearia</small></span>
+      </a>
+      <a class="button header-cta whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Chamar Denis Barbearia no WhatsApp">
+        Agendar no WhatsApp
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Desde 2011 · São Luís - MA</span>
+          <h1>Estilo e<br><em>confiança.</em></h1>
+          <p class="hero-copy">Especialista em estilo masculino, com cuidados para cabelo e barba. Escolha seu serviço e marque seu horário com Denis.</p>
+          <div class="hero-actions">
+            <a class="button whatsapp-link" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.93-5.35 11.93-11.93 0-3.18-1.24-6.17-3.49-8.42ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.83 9.83 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.08 4.5.71.31 1.26.5 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+              Chamar no WhatsApp
+            </a>
+            <a class="text-link" href="#servicos">Ver serviços e preços <span>↓</span></a>
+          </div>
+          <div class="hero-note"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><strong>5,0</strong><span>· 8 avaliações no Google</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Cabelo, barba e acabamento</span>
+          <h2>Serviços</h2>
+          <p>Confira os serviços e valores. Toque em agendar para enviar sua solicitação pelo WhatsApp.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><h3>Corte</h3><p>Corte masculino com acabamento no estilo que combina com você.</p><div class="service-bottom"><span class="price">R$ 30,00</span><a class="button small-button service-link" data-service="Corte" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Barba</h3><p>Cuidado e alinhamento para renovar o visual da barba.</p><div class="service-bottom"><span class="price">R$ 28,00</span><a class="button small-button service-link" data-service="Barba" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Sobrancelha</h3><p>Acabamento para completar seu visual.</p><div class="service-bottom"><span class="price">R$ 10,00</span><a class="button small-button service-link" data-service="Sobrancelha" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Pezinho</h3><p>Acerto do contorno para manter o corte alinhado.</p><div class="service-bottom"><span class="price">R$ 10,00</span><a class="button small-button service-link" data-service="Pezinho" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Luzes</h3><p>Transforme o visual com luzes feitas por um especialista.</p><div class="service-bottom"><span class="price">R$ 80,00</span><a class="button small-button service-link" data-service="Luzes" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Nevou</h3><p>Visual nevado. Consulte pelo WhatsApp os detalhes do procedimento.</p><div class="service-bottom"><span class="price">R$ 100,00</span><a class="button small-button service-link" data-service="Nevou" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Pigmentação completa</h3><p>Opção de pigmentação completa para cabelo e barba.</p><div class="service-bottom"><span class="price">R$ 25,00</span><a class="button small-button service-link" data-service="Pigmentação completa" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section combo-section" id="combos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Mais estilo, preço especial</span>
+          <h2>Combos promocionais</h2>
+          <p>Escolha a combinação ideal e fale com a barbearia para agendar.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><h3>Corte + Barba</h3><p>Dois cuidados essenciais em um combo.</p><div class="service-bottom"><span class="price">R$ 55,00</span><a class="button small-button service-link" data-service="Corte + Barba" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Barba + Pezinho</h3><p>Barba alinhada com acabamento no pezinho.</p><div class="service-bottom"><span class="price">R$ 30,00</span><a class="button small-button service-link" data-service="Barba + Pezinho" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Corte + Sobrancelha</h3><p>Corte e acabamento da sobrancelha.</p><div class="service-bottom"><span class="price">R$ 35,00</span><a class="button small-button service-link" data-service="Corte + Sobrancelha" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Corte + Luzes</h3><p>Combine o corte com luzes para mudar o visual.</p><div class="service-bottom"><span class="price">R$ 100,00</span><a class="button small-button service-link" data-service="Corte + Luzes" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Corte + Nevou</h3><p>Corte junto com o visual nevado.</p><div class="service-bottom"><span class="price">R$ 120,00</span><a class="button small-button service-link" data-service="Corte + Nevou" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+          <article class="service-card"><h3>Corte + Pigmentação completa</h3><p>Corte e pigmentação completa em um combo.</p><div class="service-bottom"><span class="price">R$ 50,00</span><a class="button small-button service-link" data-service="Corte + Pigmentação completa" href="#" target="_blank" rel="noopener">Agendar</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diferenciais">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Denis Barbearia</span><h2>Seu estilo, em boas mãos.</h2><p>Experiência e cuidado com o visual masculino desde 2011.</p></div>
+        <div class="why-grid">
+          <article class="why-item"><span class="why-number">01 / EXPERIÊNCIA</span><h3>Desde 2011</h3><p>Mais de uma década dedicada à barbearia e ao estilo masculino.</p></article>
+          <article class="why-item"><span class="why-number">02 / ESPECIALIDADE</span><h3>Cabelo e barba</h3><p>Cuidados masculinos para ajudar você a manter ou renovar seu visual.</p></article>
+          <article class="why-item"><span class="why-number">03 / SUA ESCOLHA</span><h3>Serviços e combos</h3><p>Opções individuais e combinações promocionais com preços informados pela barbearia.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rating-section" id="avaliacoes">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Avaliações no Google</span><h2>Nota máxima de quem já conhece.</h2></div>
+        <div class="rating-panel">
+          <div><div class="rating-score">5,0 <span class="stars" aria-label="5 estrelas">★★★★★</span></div><div class="rating-copy">Nota média com base em 8 avaliações no Google.</div></div>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&query=Denis+Barbearia+Rua+das+Flores+104+Vila+Embratel+Sao+Luis+MA" target="_blank" rel="noopener">Ver no Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visite">
+      <div class="container">
+        <div class="visit-panel">
+          <div><span class="eyebrow">Visite ou fale com a gente</span><h2>Seu próximo visual começa aqui.</h2><p>Consulte horários disponíveis e agende diretamente com a barbearia.</p></div>
+          <div class="visit-details">
+            <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>Endereço no Google Maps</strong><span>R. das Flôres, 104 - Vila Embratel, São Luís - MA, 65081-440</span><br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=R.+das+Fl%C3%B4res%2C+104%2C+Vila+Embratel%2C+S%C3%A3o+Lu%C3%ADs+-+MA%2C+65081-440" target="_blank" rel="noopener">Abrir no Google Maps ↗</a></div></div>
+            <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 11a4 4 0 1 1 8 0c0 4-4 7-4 7s-4-3-4-7Z"/><circle cx="12" cy="11" r="1"/></svg><div><strong>Endereço informado no Instagram</strong><span>R. Fco. José de Oliveira, 317 - Itapajé</span></div></div>
+            <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1"/></svg><div><strong>Instagram</strong><a class="social-link" href="https://www.instagram.com/denis.barbeiro/" target="_blank" rel="noopener">@denis.barbeiro ↗</a><br><span>Consulte por mensagem os horários e confirme o endereço antes de ir.</span></div></div>
+            <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Horários</strong><span>Consulte os horários disponíveis pelo WhatsApp ou Instagram.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">D</span><span>Denis <small>Barbearia</small></span></a><p>© <span id="year"></span> Denis Barbearia.</p></div></footer>
+
+  <a class="whatsapp-float whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Chamar Denis Barbearia no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.93-5.35 11.93-11.93 0-3.18-1.24-6.17-3.49-8.42ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.83 9.83 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.08 4.5.71.31 1.26.5 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script>
+    // Informe o número real com código do país e DDD, sem espaços ou símbolos.
+    const whatsappNumber = '';
+    const defaultMessage = 'Olá, Denis! Gostaria de consultar os horários disponíveis e agendar um serviço.';
+    const whatsappUrl = (message) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    document.querySelectorAll('.whatsapp-link').forEach((link) => {
+      link.href = whatsappUrl(defaultMessage);
+    });
+
+    document.querySelectorAll('.service-link').forEach((link) => {
+      link.href = whatsappUrl(`Olá, quero agendar ${link.dataset.service}.`);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
